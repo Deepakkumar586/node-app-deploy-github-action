@@ -1,0 +1,35 @@
+# github actions workflow file to deploy nodejs application github actions 
+
+
+name : Deploy NodeJs Applicaton to ....
+on: 
+  push:
+    branches:
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Deploy to server via SSH
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SERVER_HOST_IP_ADDRESS }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          script: |
+            cd /path/to/your/app
+            git pull 
+            docker-compose up -d --build
+
+
+
+    
+
+
+
+
+     
